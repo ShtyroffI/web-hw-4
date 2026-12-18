@@ -9,12 +9,14 @@ export default async function Artists() {
     <>
       <h1>Артисты</h1>
       {artists.length === 0 && <p>Артистов пока нет</p>}
-      {artists.map((a) => (
-        <div className="card" key={a.id}>
-          <h3><Link href={`/artists/${a.id}`}>{a.name}</Link></h3>
-          <div className="muted">{a.genre}</div>
-        </div>
-      ))}
+      <div className="grid">
+        {artists.map((a) => (
+          <div className="card" key={a.id}>
+            <h3><Link href={`/artists/${a.id}`}>{a.name}</Link></h3>
+            <div className="muted">{a.genre}</div>
+          </div>
+        ))}
+      </div>
     </>
   )
 }

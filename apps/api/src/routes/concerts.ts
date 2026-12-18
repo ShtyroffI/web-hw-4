@@ -41,3 +41,9 @@ concertsRouter.patch('/:id', async (req, res) => {
   await revalidateSite();
   res.json(concert);
 });
+
+concertsRouter.delete('/:id', async (req, res) => {
+  await prisma.concert.delete({ where: { id: idSchema.parse(req.params.id) } });
+  await revalidateSite();
+  res.status(204).send();
+});

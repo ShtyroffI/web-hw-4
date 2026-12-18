@@ -19,7 +19,9 @@ export default async function VenuePage({ params }: Props) {
       <p className="muted">Вместимость: {v.capacity}</p>
       <h2>Концерты</h2>
       {v.concerts.length === 0 && <p>Концертов пока нет</p>}
-      {v.concerts.map((c) => <ConcertCard key={c.id} concert={c} />)}
+      <div className="grid">
+        {v.concerts.map((c) => <ConcertCard key={c.id} concert={c} />)}
+      </div>
     </>
   )
 }

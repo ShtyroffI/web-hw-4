@@ -32,11 +32,25 @@ export async function getList<T>(path: string): Promise<T[]> {
 }
 
 // Без id создаём (POST), с id обновляем (PATCH)
+// Ошибка с сервера: обычный Error + поля валидации { поле: [сообщения] },
+// чтобы форма могла показать текст под конкретным полем.
+export type ApiError = Error & { fields?: Record<string, string[]> }
+
 export async function save(path: string, id: number | undefined, data: object) {
   const res = await fetch(id === undefined ? API_URL + path : `${API_URL}${path}/${id}`, {
     method: id === undefined ? 'POST' : 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),
   })
+  if (!res.ok) {
+    const body = await res.json().catch(() => null)
+    const err = new Error(body?.error ?? `Ошибка ${res.status}`) as ApiError
+    err.fields = body?.fields ?? {}
+    throw err
+  }
+}
+
+export async function remove(path: string, id: number) {
+  const res = await fetch(`${API_URL}${path}/${id}`, { method: 'DELETE' })
   if (!res.ok) throw new Error(await errorText(res))
 }

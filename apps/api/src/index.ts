@@ -26,7 +26,13 @@ const handleErrors: ErrorRequestHandler = (err, req, res, next) => {
     return;
   }
   if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2003') {
-    res.status(400).json({ error: 'Связанная запись (площадка или артист) не найдена' });
+    // P2003 бывает в двух случаях: создали концерт с несуществующей площадкой (400)
+    // или удаляем площадку/артиста, у которых ещё есть концерты (409).
+    if (req.method === 'DELETE') {
+      res.status(409).json({ error: 'Нельзя удалить: есть связанные концерты' });
+    } else {
+      res.status(400).json({ error: 'Связанная запись (площадка или артист) не найдена' });
+    }
     return;
   }
   console.error(err);

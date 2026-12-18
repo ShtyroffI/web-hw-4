@@ -19,7 +19,9 @@ export default async function ArtistPage({ params }: Props) {
       <p>{a.bio}</p>
       <h2>Концерты</h2>
       {a.concerts.length === 0 && <p>Концертов пока нет</p>}
-      {a.concerts.map((c) => <ConcertCard key={c.id} concert={c} />)}
+      <div className="grid">
+        {a.concerts.map((c) => <ConcertCard key={c.id} concert={c} />)}
+      </div>
     </>
   )
 }

@@ -22,7 +22,7 @@ export default async function ConcertPage({ params }: Props) {
   return (
     <>
       <h1>{c.title}</h1>
-      <p>{formatDate(c.date)} · {formatPrice(c.price)}</p>
+      <p className="lead">{formatDate(c.date)} · {formatPrice(c.price)}</p>
       <p>{c.description}</p>
       <div className="card">
         <h2>Где</h2>

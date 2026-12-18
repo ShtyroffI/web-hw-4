@@ -32,3 +32,9 @@ venuesRouter.patch('/:id', async (req, res) => {
   await revalidateSite();
   res.json(venue);
 });
+
+venuesRouter.delete('/:id', async (req, res) => {
+  await prisma.venue.delete({ where: { id: idSchema.parse(req.params.id) } });
+  await revalidateSite();
+  res.status(204).send();
+});
