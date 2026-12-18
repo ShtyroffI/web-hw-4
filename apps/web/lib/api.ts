@@ -18,7 +18,8 @@ export type Concert = {
 
 export async function getJson<T>(path: string): Promise<T> {
   const res = await fetch(`${API_URL}${path}`)
-  if (res.status === 404) notFound()
+  // 400 приходит на кривой id в адресе (например /concerts/abc): для посетителя это тоже «не найдено»
+  if (res.status === 404 || res.status === 400) notFound()
   if (!res.ok) throw new Error(`API ${res.status}`)
   return res.json()
 }
