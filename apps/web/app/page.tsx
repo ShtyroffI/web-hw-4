@@ -10,7 +10,7 @@ export default async function Home() {
   return (
     <>
       <h1>Концерты</h1>
-      <ConcertFilter concerts={concerts} />
+      {concerts.length === 0 ? <p>Концертов пока нет</p> : <ConcertFilter concerts={concerts} />}
     </>
   )
 }
