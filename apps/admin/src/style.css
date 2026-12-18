@@ -1,0 +1,11 @@
+body { font-family: sans-serif; margin: 0; }
+.app { max-width: 960px; margin: 0 auto; padding: 16px; }
+header { display: flex; justify-content: space-between; align-items: center; }
+nav { margin: 12px 0; }
+nav button.active { font-weight: bold; }
+table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; }
+form { display: flex; flex-direction: column; gap: 8px; max-width: 400px; margin: 12px 0; }
+label { display: flex; flex-direction: column; gap: 2px; }
+.error { color: red; }
+.ok { color: green; }
