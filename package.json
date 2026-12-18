@@ -1,0 +1,16 @@
+{
+  "name": "afisha",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "db": "docker compose up -d",
+    "setup": "npm run db && npm run setup -w api",
+    "dev": "concurrently -n api,web,admin -c blue,green,magenta \"npm run dev -w api\" \"npm run dev -w web\" \"npm run dev -w admin\"",
+    "start": "concurrently -n api,web,admin -c blue,green,magenta \"npm run dev -w api\" \"npm run build -w web && npm run start -w web\" \"npm run dev -w admin\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  }
+}
